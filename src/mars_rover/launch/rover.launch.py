@@ -7,9 +7,9 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
     ld = LaunchDescription()
 
-    urdf_tutorial_path = FindPackageShare('mars_rover')
-    default_model_path = PathJoinSubstitution(['urdf', 'rover.urdf'])
-    default_rviz_config_path = PathJoinSubstitution([urdf_tutorial_path, 'rviz', 'urdf.rviz'])
+    rover_package_path = FindPackageShare('mars_rover')
+    default_model_path = PathJoinSubstitution([rover_package_path,'urdf', 'rover.urdf'])
+    default_rviz_config_path = PathJoinSubstitution([rover_package_path, 'rviz', 'urdf.rviz'])
 
     # These parameters are maintained for backwards compatibility
     gui_arg = DeclareLaunchArgument(name='gui', default_value='true', choices=['true', 'false'],
