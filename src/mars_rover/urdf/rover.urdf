@@ -1,0 +1,354 @@
+<?xml version="1.0"?>
+<robot name="Mars rover Temperance">
+
+  <material name="black">
+    <color rgba="0 0 0 1"/>
+  </material>
+
+  <material name="white">
+    <color rgba="1 1 1 1"/>
+  </material>
+    
+    <link name="base_link">
+      <visual>
+        <geometry>
+          <box size="1.4 0.6 0.2"/>
+        </geometry>
+        <origin rpy="0 0 0" xyz="0 0 0.28"/>
+        <material name="white">
+      </visual>
+    </link>
+
+    <link name="camera_boom">
+      <visual>
+        <geometry>
+          <cylinder length="0.6" radius="0.02"/>
+        </geometry>
+        <material name="white"/>
+      </visual>
+    </link>
+
+    <link name="camera_base">
+      <visual>
+        <geometry>
+          <box size="0.08 0.2 0.02"/>
+        </geometry>
+        <material name="white"/>
+      </visual>
+    </link>
+
+    <link name="camera_riser">
+      <visual>
+        <geometry>
+          <box size="0.08 0.02 0.12"/>
+        </geometry>
+        <material name="white"/>
+      </visual>
+    </link>
+
+    <link name="camera_pitch">
+      <visual>
+        <geometry>
+          <cylinder length="0.2" radius="0.04"/>
+        </geometry>
+        <material name="white"/>
+      </visual>
+    </link>
+
+    <link name="camera_body">
+      <visual>
+        <geometry>
+          <cylinder length="0.1" radius="0.03"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+
+    <link name="camera_lens">
+      <visual>
+        <geometry>
+          <box size="0.02 0.02 0.02"/>
+        </geometry>
+        <material name="white"/>
+      </visual>
+    </link>
+
+    <link name="solar_panels">
+      <visual>
+        <geometry>
+          <box size="1.6 1 0.01"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+
+    <link name="hub_1">
+      <visual>
+        <geometry>
+          <cylinder length="0.08" radius="0.25"/>
+        </geometry>
+        <material name="white">
+      </visual>
+    </link>
+
+    <link name="hub_2">
+      <visual>
+        <geometry>
+          <cylinder length="0.08" radius="0.25"/>
+        </geometry>
+        <material name="white">
+      </visual>
+    </link>
+    
+    <link name="axle_a">
+      <visual>
+        <geometry>
+          <cylinder length="0.9" radius="0.02"/>
+        </geometry>
+      </visual>
+    </link>
+
+    <link name="axle_b">
+      <visual>
+        <geometry>
+          <cylinder length="0.9" radius="0.02"/>
+        </geometry>
+        <material name="white">
+      </visual>
+    </link>
+
+    <link name="axle_c">
+      <visual>
+        <geometry>
+          <cylinder length="0.9" radius="0.02"/>
+        </geometry>
+        <material name="white">
+      </visual>
+    </link>
+
+    <link name="axle_d">
+      <visual>
+        <geometry>
+          <cylinder length="0.9" radius="0.02"/>
+        </geometry>
+        <material name="white">
+      </visual>
+    </link>
+
+    <link name="wheel_1">
+      <visual>
+        <geometry>
+          <cylinder length="0.06" radius="0.14"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+
+    <link name="wheel_2">
+      <visual>
+        <geometry>
+          <cylinder length="0.06" radius="0.14"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+
+    <link name="wheel_3">
+      <visual>
+        <geometry>
+          <cylinder length="0.06" radius="0.14"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+
+    <link name="wheel_4">
+      <visual>
+        <geometry>
+          <cylinder length="0.06" radius="0.14"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+
+    <link name="wheel_5">
+      <visual>
+        <geometry>
+          <cylinder length="0.06" radius="0.14"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+
+    <link name="wheel_6">
+      <visual>
+        <geometry>
+          <cylinder length="0.06" radius="0.14"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+
+    <link name="wheel_7">
+      <visual>
+        <geometry>
+          <cylinder length="0.06" radius="0.14"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+
+    <link name="wheel_8">
+      <visual>
+        <geometry>
+          <cylinder length="0.06" radius="0.14"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+
+    <joint name="base_link_hub_1" type="revolute">
+        <origin rpy="0 0 1.57075" xyz="-0.43 0 0.14"/>
+        <parent link="base_link"/>
+        <child link="hub_1"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="30" velocity="1.0" lower="-0.25" upper="0.25"/>
+    </joint>
+
+    <joint name="base_link_hub_2" type="revolute">
+        <origin rpy="0 0 1.57075" xyz="0.43 0 0.14"/>
+        <parent link="base_link"/>
+        <child link="hub_2"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="30" velocity="1.0" lower="-0.25" upper="0.25"/>
+    </joint>
+
+    <joint name="hub_1_axle_a" type="revolute">
+        <origin rpy="0 1.57075 0" xyz="0 -0.17 0"/>
+        <parent link="hub_1"/>
+        <child link="axle_a"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="30" velocity="10" lower="-10" upper="10"/>
+    </joint>
+
+    <joint name="hub_1_axle_b" type="revolute">
+        <origin rpy="0 1.57075 0" xyz="0 0.17 0"/>
+        <parent link="hub_1"/>
+        <child link="axle_b"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="30" velocity="10" lower="-10" upper="10"/>
+    </joint>
+
+    <joint name="hub_2_axle_c" type="revolute">
+        <origin rpy="0 1.57075 0" xyz="0 -0.17 0"/>
+        <parent link="hub_2"/>
+        <child link="axle_c"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="30" velocity="10" lower="-10" upper="10"/>
+    </joint>
+
+    <joint name="hub_2_axle_d" type="revolute">
+        <origin rpy="0 1.57075 0" xyz="0 0.17 0"/>
+        <parent link="hub_2"/>
+        <child link="axle_d"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="30" velocity="10" lower="-10" upper="10"/>
+    </joint>
+
+    <joint name="axle_a_wheel_1" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 0.45"/>
+        <parent link="axle_a"/>
+        <child link="wheel_1"/>
+    </joint>
+
+    <joint name="axle_a_wheel_2" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 -0.45"/>
+        <parent link="axle_a"/>
+        <child link="wheel_2"/>
+    </joint>
+
+    <joint name="axle_b_wheel_3" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 0.45"/>
+        <parent link="axle_b"/>
+        <child link="wheel_3"/>
+    </joint>
+
+    <joint name="axle_b_wheel_4" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 -0.45"/>
+        <parent link="axle_b"/>
+        <child link="wheel_4"/>
+    </joint>
+
+    <joint name="axle_c_wheel_5" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 0.45"/>
+        <parent link="axle_c"/>
+        <child link="wheel_5"/>
+    </joint>
+
+    <joint name="axle_c_wheel_6" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 -0.45"/>
+        <parent link="axle_c"/>
+        <child link="wheel_6"/>
+    </joint>
+
+    <joint name="axle_d_wheel_7" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 0.45"/>
+        <parent link="axle_d"/>
+        <child link="wheel_7"/>
+    </joint>
+
+    <joint name="axle_d_wheel_8" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 -0.45"/>
+        <parent link="axle_d"/>
+        <child link="wheel_8"/>
+    </joint>
+
+    <joint name="base_link_solar_panels" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 0.385"/>
+        <parent link="base_link"/>
+        <child link="solar_panels"/>
+    </joint>
+
+    <joint name="base_link_camera_boom" type="fixed">
+        <origin rpy="0 0 0" xyz="0.4 0 0.4"/>
+        <parent link="base_link"/>
+        <child link="camera_boom"/>
+    </joint>
+
+    <joint name="camera_boom_camera_base" type="revolute">
+        <origin rpy="0 0 0" xyz="0 0 0.3"/>
+        <parent link="camera_boom"/>
+        <child link="camera_base"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="30" velocity="1" lower="-10" upper="10"/>
+    </joint>
+
+    <joint name="camera_base_camera_riser" type="fixed">
+        <origin rpy="0 0 0" xyz="0 -0.1 0.05"/>
+        <parent link="camera_base"/>
+        <child link="camera_riser"/>
+    </joint>
+
+    <joint name="camera_riser_camera_pitch" type="revolute">
+        <origin rpy="1.57075 0 0" xyz="0 0.1 0.01"/>
+        <parent link="camera_riser"/>
+        <child link="camera_pitch"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="30" velocity="1" lower="-0.35" upper="3.35"/>
+    </joint>
+
+    <joint name="camera_pitch_camera_body" type="revolute">
+        <origin rpy="0 1.57075 0" xyz="0.05 0 0"/>
+        <parent link="camera_pitch"/>
+        <child link="camera_body"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="30" velocity="1" lower="-10" upper="10"/>
+    </joint>
+
+    <joint name="camera_body_camera_lens" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 0.05"/>
+        <parent link="camera_body"/>
+        <child link="camera_lens"/>
+    </joint>
+
+</robot>
