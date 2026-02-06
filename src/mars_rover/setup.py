@@ -15,7 +15,7 @@ setup(
     zip_safe=True,
     maintainer='malcolm',
     maintainer_email='mmbenedi@mtu.edu',
-    description='a package containing the urdf for a mars rover robot and code to control the camera via rqt',
+    description='TODO: Package description',
     license='Apache-2.0',
     extras_require={
         'test': [
@@ -24,7 +24,6 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'joint_transformer = mars_rover.joint_transformer:main',
         ],
     },
 )
