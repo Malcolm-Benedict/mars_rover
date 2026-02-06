@@ -18,7 +18,7 @@ class JointTransformer(Node):
 
         #define publishers
         publisher_qos_profile = QoSProfile(depth=10, durability=DurabilityPolicy.TRANSIENT_LOCAL)
-        self.joint_state_publisher = self.create_publisher(JointState, '/joint_state', publisher_qos_profile)
+        self.joint_state_publisher = self.create_publisher(JointState, '/joint_states', publisher_qos_profile)
 
         #define subscribers
         subscription_qos_profile = QoSProfile(history=HistoryPolicy.KEEP_ALL, reliability=ReliabilityPolicy.BEST_EFFORT)
