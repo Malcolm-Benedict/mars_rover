@@ -30,6 +30,7 @@ def generate_launch_description():
   use_rviz = LaunchConfiguration('use_rviz')
   use_sim_time = LaunchConfiguration('use_sim_time')
   use_rqt = LaunchConfiguration('use_rqt')
+  use_transformer = LaunchConfiguration('use_transformer')
  
   # Declare the launch arguments  
   declare_urdf_model_path_cmd = DeclareLaunchArgument(
@@ -67,6 +68,11 @@ def generate_launch_description():
     default_value='True',
     description='Use rqt')
     
+  declare_use_transformer_cmd = DeclareLaunchArgument(
+    name='use_transformer',
+    default_value='True',
+    description='Use transformer')
+    
   # Specify the actions
  
   # Publish the joint state values for the non-fixed joints in the URDF file.
@@ -101,14 +107,23 @@ def generate_launch_description():
     output='screen',
     arguments=['-d', rviz_config_file])
   
-    # Launch rqt
-  #start_rqt_cmd = Node(
-  #  condition=IfCondition(use_rqt),
-  #  package='rqt',
-  #  executable='rqt',
-  #  name='rqt',
-  #  output='screen'
-  #  )
+  # Launch rqt
+  start_rqt_cmd = Node(
+    condition=IfCondition(use_rqt),
+    package='rqt_gui',
+    executable='rqt_gui',
+    name='rqt',
+    output='screen',
+    arguments=['--standalone','publisher']
+    )
+  
+  # Launch joint transformer
+  start_transformer_cmd = Node(
+    condition=IfCondition(use_transformer),
+    package='mars_rover',
+    executable='joint_transformer',
+    name='joint_transformer',
+    )
    
   # Create the launch description and populate
   ld = LaunchDescription()
@@ -120,12 +135,14 @@ def generate_launch_description():
   ld.add_action(declare_use_robot_state_pub_cmd)  
   ld.add_action(declare_use_rviz_cmd) 
   ld.add_action(declare_use_sim_time_cmd)
-  #ld.add_action(declare_use_rqt_cmd)
+  ld.add_action(declare_use_rqt_cmd)
+  ld.add_action(declare_use_transformer_cmd)
   # Add any actions
   ld.add_action(start_joint_state_publisher_cmd)  
   ld.add_action(start_joint_state_publisher_gui_node)
   ld.add_action(start_robot_state_publisher_cmd)
-  #ld.add_action(start_rqt_cmd)
+  ld.add_action(start_transformer_cmd)
+  ld.add_action(start_rqt_cmd)
   ld.add_action(start_rviz_cmd)
  
   return ld
