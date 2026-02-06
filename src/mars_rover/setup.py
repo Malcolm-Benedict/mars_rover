@@ -1,4 +1,6 @@
 from setuptools import find_packages, setup
+import os  
+from glob import glob
 
 package_name = 'mars_rover'
 
@@ -10,6 +12,9 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        (os.path.join('share', package_name, 'launch'), glob('launch/*')),
+        (os.path.join('share', package_name, 'urdf'), glob('urdf/*')),
+        (os.path.join('share', package_name, 'rviz'), glob('rviz/*'))
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -24,6 +29,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'joint_transformer = mars_rover.joint_transformer:main'
         ],
     },
 )
