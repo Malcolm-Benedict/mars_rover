@@ -43,7 +43,7 @@ def generate_launch_description():
      
   declare_use_joint_state_publisher_cmd = DeclareLaunchArgument(
     name='gui',
-    default_value='False',
+    default_value='True',
     description='Flag to enable joint_state_publisher_gui')
    
   declare_use_robot_state_pub_cmd = DeclareLaunchArgument(
