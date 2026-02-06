@@ -102,13 +102,13 @@ def generate_launch_description():
     arguments=['-d', rviz_config_file])
   
     # Launch rqt
-  start_rqt_cmd = Node(
-    condition=IfCondition(use_rqt),
-    package='rqt',
-    executable='rqt',
-    name='rqt',
-    output='screen'
-    )
+  #start_rqt_cmd = Node(
+  #  condition=IfCondition(use_rqt),
+  #  package='rqt',
+  #  executable='rqt',
+  #  name='rqt',
+  #  output='screen'
+  #  )
    
   # Create the launch description and populate
   ld = LaunchDescription()
@@ -120,12 +120,12 @@ def generate_launch_description():
   ld.add_action(declare_use_robot_state_pub_cmd)  
   ld.add_action(declare_use_rviz_cmd) 
   ld.add_action(declare_use_sim_time_cmd)
-  ld.add_action(declare_use_rqt_cmd)
+  #ld.add_action(declare_use_rqt_cmd)
   # Add any actions
   ld.add_action(start_joint_state_publisher_cmd)  
   ld.add_action(start_joint_state_publisher_gui_node)
   ld.add_action(start_robot_state_publisher_cmd)
-  ld.add_action(start_rqt_cmd)
+  #ld.add_action(start_rqt_cmd)
   ld.add_action(start_rviz_cmd)
  
   return ld

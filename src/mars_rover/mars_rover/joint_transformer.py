@@ -25,40 +25,25 @@ class JointTransformer(Node):
         self.quaternion_subscription = self.create_subscription(Quaternion,'/camera_input_quaternion', self.quaternion_callback, subscription_qos_profile)
         self.euler_subscription = self.create_subscription(Vector3,'/camera_input_euler', self.euler_callback, subscription_qos_profile)
 
-    def euler_callback(self,msg):
+        self.timer = self.create_timer(0.1, self.timer_callback)
+        self.camera_roll = 0.0
+        self.camera_pitch = 0.0
+        self.camera_yaw = 0.0
+        self.i = 0
 
-        joint_state = JointState()
-        joint_state.header.stamp = Clock().now().to_msg()
-        joint_state.header.frame_id = 'base_link'
-        joint_state.name = [
-            'base_link_hub_1',
-            'base_link_hub_2',
-            'hub_1_axle_a',
-            'hub_1_axle_b',
-            'hub_2_axle_c',
-            'hub_2_axle_d',
-            'camera_boom_camera_base',
-            'camera_riser_camera_pitch',
-            'camera_pitch_camera_body'
-        ]
-        joint_state.position = [            
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            msg.z,
-            msg.y,
-            msg.x
-        ]
-        joint_state.velocity = []
-        joint_state.effort = []
-        self.joint_state_publisher.publish(joint_state)
+    def euler_callback(self,msg):
+        self.camera_yaw = msg.z
+        self.camera_pitch = msg.y
+        self.camera_roll = msg.x
 
     def quaternion_callback(self,msg):
 
         euler_angles = convertQuaternionToEuler(msg)
+        self.camera_yaw = euler_angles.z,
+        self.camera_pitch = euler_angles.y,
+        self.camera_roll = euler_angles.x
+
+    def timer_callback(self):
 
         joint_state = JointState()
         joint_state.header.stamp = Clock().now().to_msg()
@@ -81,13 +66,14 @@ class JointTransformer(Node):
             0.0,
             0.0,
             0.0,
-            euler_angles.z,
-            euler_angles.y,
-            euler_angles.x
+        self.camera_roll,
+        self.camera_pitch,
+        self.camera_yaw
         ]
         joint_state.velocity = []
         joint_state.effort = []
         self.joint_state_publisher.publish(joint_state)
+        self.i += 1
 
 def convertQuaternionToEuler(q:Quaternion) -> Vector3:
 
