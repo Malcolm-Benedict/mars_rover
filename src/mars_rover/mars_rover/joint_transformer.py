@@ -25,9 +25,39 @@ class JointTransformer(Node):
         self.quaternion_subscription = self.create_subscription(Quaternion,'/camera_input_quaternion', self.quaternion_callback, subscription_qos_profile)
         self.euler_subscription = self.create_subscription(Vector3,'/camera_input_euler', self.euler_callback, subscription_qos_profile)
 
+    def euler_callback(self,msg):
+
+        joint_state = JointState()
+        joint_state.header.stamp = Clock().now().to_msg()
+        joint_state.header.frame_id = 'body'
+        joint_state.name = [
+            'body_hub_1',
+            'body_hub_2',
+            'hub_1_axle_a',
+            'hub_1_axle_b',
+            'hub_2_axle_c',
+            'hub_2_axle_d',
+            'camera_boom_camera_base',
+            'camera_riser_camera_pitch',
+            'camera_pitch_camera_body'
+        ]
+        joint_state.position = [            
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            msg.z,
+            msg.y,
+            msg.x
+        ]
+        joint_state.velocity = []
+        joint_state.effort = []
+        self.joint_state_publisher.publish(joint_state)
+
     def quaternion_callback(self,msg):
 
-        
         euler_angles = convertQuaternionToEuler(msg)
 
         joint_state = JointState()
@@ -58,7 +88,6 @@ class JointTransformer(Node):
         joint_state.velocity = []
         joint_state.effort = []
         self.joint_state_publisher.publish(joint_state)
-
 
 def convertQuaternionToEuler(q:Quaternion) -> Vector3:
 
