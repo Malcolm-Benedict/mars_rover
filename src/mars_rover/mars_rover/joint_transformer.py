@@ -29,10 +29,10 @@ class JointTransformer(Node):
 
         joint_state = JointState()
         joint_state.header.stamp = Clock().now().to_msg()
-        joint_state.header.frame_id = 'body'
+        joint_state.header.frame_id = 'base_link'
         joint_state.name = [
-            'body_hub_1',
-            'body_hub_2',
+            'base_link_hub_1',
+            'base_link_hub_2',
             'hub_1_axle_a',
             'hub_1_axle_b',
             'hub_2_axle_c',
@@ -42,12 +42,12 @@ class JointTransformer(Node):
             'camera_pitch_camera_body'
         ]
         joint_state.position = [            
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
             msg.z,
             msg.y,
             msg.x
@@ -62,10 +62,10 @@ class JointTransformer(Node):
 
         joint_state = JointState()
         joint_state.header.stamp = Clock().now().to_msg()
-        joint_state.header.frame_id = 'body'
+        joint_state.header.frame_id = 'base_link'
         joint_state.name = [
-            'body_hub_1',
-            'body_hub_2',
+            'base_link_hub_1',
+            'base_link_hub_2',
             'hub_1_axle_a',
             'hub_1_axle_b',
             'hub_2_axle_c',
@@ -75,12 +75,12 @@ class JointTransformer(Node):
             'camera_pitch_camera_body'
         ]
         joint_state.position = [            
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
             euler_angles.z,
             euler_angles.y,
             euler_angles.x
