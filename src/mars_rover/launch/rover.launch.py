@@ -29,6 +29,7 @@ def generate_launch_description():
   use_robot_state_pub = LaunchConfiguration('use_robot_state_pub')
   use_rviz = LaunchConfiguration('use_rviz')
   use_sim_time = LaunchConfiguration('use_sim_time')
+  use_rqt = LaunchConfiguration('use_rqt')
  
   # Declare the launch arguments  
   declare_urdf_model_path_cmd = DeclareLaunchArgument(
@@ -43,7 +44,7 @@ def generate_launch_description():
      
   declare_use_joint_state_publisher_cmd = DeclareLaunchArgument(
     name='gui',
-    default_value='True',
+    default_value='False',
     description='Flag to enable joint_state_publisher_gui')
    
   declare_use_robot_state_pub_cmd = DeclareLaunchArgument(
@@ -60,12 +61,17 @@ def generate_launch_description():
     name='use_sim_time',
     default_value='True',
     description='Use simulation (Gazebo) clock if true')
+  
+  declare_use_rqt_cmd = DeclareLaunchArgument(
+    name='use_rqt',
+    default_value='True',
+    description='Use rqt')
     
   # Specify the actions
  
   # Publish the joint state values for the non-fixed joints in the URDF file.
   start_joint_state_publisher_cmd = Node(
-    condition=UnlessCondition(gui),
+    condition=IfCondition(gui),
     package='joint_state_publisher',
     executable='joint_state_publisher',
     name='joint_state_publisher')
@@ -94,6 +100,15 @@ def generate_launch_description():
     name='rviz2',
     output='screen',
     arguments=['-d', rviz_config_file])
+  
+    # Launch rqt
+  start_rqt_cmd = Node(
+    condition=IfCondition(use_rqt),
+    package='rqt',
+    executable='rqt',
+    name='rqt',
+    output='screen'
+    )
    
   # Create the launch description and populate
   ld = LaunchDescription()
@@ -101,14 +116,16 @@ def generate_launch_description():
   # Declare the launch options
   ld.add_action(declare_urdf_model_path_cmd)
   ld.add_action(declare_rviz_config_file_cmd)
-  #ld.add_action(declare_use_joint_state_publisher_cmd)
+  ld.add_action(declare_use_joint_state_publisher_cmd)
   ld.add_action(declare_use_robot_state_pub_cmd)  
   ld.add_action(declare_use_rviz_cmd) 
   ld.add_action(declare_use_sim_time_cmd)
- 
+  ld.add_action(declare_use_rqt_cmd)
   # Add any actions
-  #ld.add_action(start_joint_state_publisher_gui_node)
+  ld.add_action(start_joint_state_publisher_cmd)  
+  ld.add_action(start_joint_state_publisher_gui_node)
   ld.add_action(start_robot_state_publisher_cmd)
+  ld.add_action(start_rqt_cmd)
   ld.add_action(start_rviz_cmd)
  
   return ld
