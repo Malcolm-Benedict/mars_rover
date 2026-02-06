@@ -3,7 +3,7 @@
 <package format="3">
   <name>mars_rover</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>package to describe a mars rover and launch it in RVIZ</description>
   <maintainer email="mmbenedi@mtu.edu">malcolm</maintainer>
   <license>Apache-2.0</license>
   <exec_depend>rclpy</exec_depend>

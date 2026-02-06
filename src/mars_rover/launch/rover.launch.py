@@ -1,3 +1,10 @@
+# Rover Launch
+# Based on code written for https://automaticaddison.com/how-to-load-a-urdf-file-into-rviz-ros-2/
+# By Addison Sears-Collins
+# Modified and maintained by Malcolm Benedict
+# Last Rev. 2/6/26
+# Launch nodes, rviz and rqt
+
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
@@ -9,7 +16,6 @@ from launch.conditions import IfCondition, UnlessCondition
 from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
- 
 def generate_launch_description():
  
   # Set the path to this package.
@@ -20,9 +26,7 @@ def generate_launch_description():
  
   # Set the path to the URDF file
   default_urdf_model_path = os.path.join(pkg_share, 'urdf/rover.urdf')
- 
-  ########### YOU DO NOT NEED TO CHANGE ANYTHING BELOW THIS LINE ##############  
-  # Launch configuration variables specific to simulation
+
   gui = LaunchConfiguration('gui')
   urdf_model = LaunchConfiguration('urdf_model')
   rviz_config_file = LaunchConfiguration('rviz_config_file')

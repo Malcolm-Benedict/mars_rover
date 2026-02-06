@@ -20,7 +20,7 @@ setup(
     zip_safe=True,
     maintainer='malcolm',
     maintainer_email='mmbenedi@mtu.edu',
-    description='TODO: Package description',
+    description='package to describe a mars rover and launch it in RVIZ',
     license='Apache-2.0',
     extras_require={
         'test': [

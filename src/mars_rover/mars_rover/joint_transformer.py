@@ -1,7 +1,7 @@
-# Estimator Node
+# Joint Transformer
 # Written by Malcolm Benedict, mmbenedi@mtu.edu
-# Last Rev. 2/1/26
-# Set up a ROS2 node to calculate robot position via dead reckoning
+# Last Rev. 2/6/26
+# Set up a ROS2 node to update joint angles
 
 import rclpy
 import math as m
@@ -32,19 +32,27 @@ class JointTransformer(Node):
         self.i = 0
 
     def euler_callback(self,msg):
+        """
+        process messages published to the /camera_input_euler topic
+        """
         self.camera_yaw = msg.z
         self.camera_pitch = msg.y
         self.camera_roll = msg.x
 
     def quaternion_callback(self,msg):
-
+        """
+        process messages published to the /camera_input_quaternion topic
+        """
         euler_angles = convertQuaternionToEuler(msg)
         self.camera_yaw = euler_angles.z,
         self.camera_pitch = euler_angles.y,
         self.camera_roll = euler_angles.x
 
     def timer_callback(self):
-
+        """
+        Publish updated joint states at a rate of 10Hz
+        
+        """
         joint_state = JointState()
         joint_state.header.stamp = Clock().now().to_msg()
         joint_state.header.frame_id = 'base_link'
@@ -76,7 +84,9 @@ class JointTransformer(Node):
         self.i += 1
 
 def convertQuaternionToEuler(q:Quaternion) -> Vector3:
-
+    """
+    Some code to convert quaternions to euler angles. ROS (correctly) discourages the use of Euler angles, so they are stored as a Vector3
+    """
     output = Vector3()
     
     t0 = +2.0 * (q.w * q.x + q.y * q.z)
